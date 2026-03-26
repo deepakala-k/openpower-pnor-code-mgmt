@@ -202,6 +202,17 @@ executable(
     install: true,
 )
 
+if get_option('device-type') == 'mmc'
+    executable(
+        'validate_dtb',
+        'mmc/validate_dtb.c',
+        dependencies: [
+            dependency('libfdt'),
+        ],
+        install: true,
+    )
+endif
+
 fs = import('fs')
 foreach s : extra_scripts
     fs.copyfile(
