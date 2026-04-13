@@ -208,8 +208,8 @@ fi
         # Save the partition name
         partitions+=("${fields[1]}")
     fi
-  # Don't need the BACKUP_PART partition
-  done < <(pflash --info -F "${pnorfile}" | grep -v "BACKUP")
+    # Don't need the BACKUP_PART partition
+    done < <(pflash --info -F "${pnorfile}" | grep -v "BACKUP")
 } > "${pnor_dir}"/${tocfile}
 
 for partition in "${partitions[@]}"; do
